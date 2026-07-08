@@ -9,6 +9,6 @@ export interface ExtractResult {
 
 declare global {
   interface Window {
-    __pageMdExtract?: (mode: ExtractMode) => ExtractResult;
+    __pageMdExtract?: (mode: ExtractMode, includeHidden: boolean) => ExtractResult;
   }
 }

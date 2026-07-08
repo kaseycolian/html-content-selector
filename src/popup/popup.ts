@@ -8,6 +8,7 @@ const statusEl = document.getElementById("status") as HTMLElement;
 const copyBtn = document.getElementById("copy") as HTMLButtonElement;
 const downloadBtn = document.getElementById("download") as HTMLButtonElement;
 const modeInputs = document.querySelectorAll<HTMLInputElement>('input[name="mode"]');
+const hiddenToggle = document.getElementById("hidden-toggle") as HTMLInputElement;
 
 interface Output {
   markdown: string;
@@ -52,12 +53,16 @@ async function ensureInjected(id: number): Promise<void> {
   }
 }
 
-async function runExtract(id: number, mode: ExtractMode): Promise<ExtractResult> {
+async function runExtract(
+  id: number,
+  mode: ExtractMode,
+  includeHidden: boolean,
+): Promise<ExtractResult> {
   await ensureInjected(id);
   const [res] = await chrome.scripting.executeScript({
     target: { tabId: id },
-    func: (m) => window.__pageMdExtract!(m as ExtractMode),
-    args: [mode],
+    func: (m, h) => window.__pageMdExtract!(m as ExtractMode, h as boolean),
+    args: [mode, includeHidden],
   });
   const result = res?.result as ExtractResult | undefined;
   if (!result || typeof result.html !== "string") {
@@ -139,7 +144,7 @@ async function refresh(): Promise<void> {
   setNotice(null);
   setStatus("Extracting…");
   try {
-    const data = await runExtract(tabId, selectedMode());
+    const data = await runExtract(tabId, selectedMode(), hiddenToggle.checked);
     current = convert(data);
     renderPreview(data.html);
     if (data.usedFallback) {
@@ -203,6 +208,7 @@ async function init(): Promise<void> {
   for (const input of modeInputs) {
     input.addEventListener("change", () => void refresh());
   }
+  hiddenToggle.addEventListener("change", () => void refresh());
 
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   if (!tab?.id || !tab.url || !isScriptable(tab.url)) {

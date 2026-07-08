@@ -2,22 +2,26 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page to Markdown</title>
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
   <header>
     <h1>Page to Markdown</h1>
-    <div class="mode" role="radiogroup" aria-label="Extraction scope">
-      <label><input type="radio" name="mode" value="article" checked> Main content</label>
-      <label><input type="radio" name="mode" value="full"> Full page</label>
+    <div class="controls">
+      <div class="mode" role="radiogroup" aria-label="Extraction scope">
+        <label><input type="radio" name="mode" value="article" checked> Main content</label>
+        <label><input type="radio" name="mode" value="full"> Full page</label>
+      </div>
+      <label class="hidden-toggle"><input type="checkbox" id="hidden-toggle"> Include hidden</label>
     </div>
   </header>
   <div id="notice" hidden></div>
   <main id="preview" aria-label="Extracted content preview"></main>
   <footer>
-    <button id="copy" disabled>Copy for Docs</button>
-    <button id="download" disabled>Download .md</button>
+    <button type="button" id="copy" disabled>Copy for Docs</button>
+    <button type="button" id="download" disabled>Download .md</button>
     <span id="status" role="status"></span>
   </footer>
   <script src="popup.js"></script>

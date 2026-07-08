@@ -5,7 +5,7 @@ Chrome extension that extracts the rendered content of the current page — pres
 - **Copy for Docs**: puts *both* rich text and markdown on the clipboard. Paste into Google Docs with plain `Ctrl+V` and you get real headings, bold, links, and tables. Paste into a plain-text editor and you get markdown.
 - **Download .md**: saves the page as a markdown file named `<page-title>-<date>.md`.
 
-Extraction defaults to **Main content** (Reader-Mode style via Mozilla Readability — skips navigation, ads, sidebars, footers) with a **Full page** toggle that captures everything visible on the page. Every capture is prefixed with the page title, source URL, and capture date.
+Extraction defaults to **Main content** (Reader-Mode style via Mozilla Readability — skips navigation, ads, sidebars, footers) with a **Full page** toggle that captures everything visible on the page. An independent **Include hidden** checkbox additionally captures content that is in the DOM but not currently displayed — hover tooltips and dropdowns, collapsed accordions, inactive tab panels — in either mode. Every capture is prefixed with the page title, source URL, and capture date.
 
 ## Build
 
@@ -35,3 +35,4 @@ After editing source files, run `npm run build` again and click the refresh icon
 
 - Can't run on browser-internal pages (`chrome://`), the Chrome Web Store, or the built-in PDF viewer.
 - Images are captured as links to the original URL, not embedded files.
+- **Include hidden** captures content that already exists in the DOM but is hidden by CSS. Content that a script *creates* only when you hover (rather than un-hides) doesn't exist until the hover happens, so it can't be captured.
