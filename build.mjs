@@ -21,6 +21,7 @@ const copyStatic = () => {
   cpSync("src/manifest.json", "dist/manifest.json");
   cpSync("src/popup/popup.html", "dist/popup/popup.html");
   cpSync("src/popup/popup.css", "dist/popup/popup.css");
+  cpSync("src/popup/theme", "dist/popup/theme", { recursive: true });
   cpSync("icons", "dist/icons", { recursive: true });
 };
 

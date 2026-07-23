@@ -4,11 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page to Markdown</title>
+  <!-- Anti-flash theme apply. EXTERNAL script (inline is blocked by Manifest V3 CSP). -->
+  <script src="theme/theme-init.js"></script>
+  <!-- theme-service tokens + effects, then the app's own component styles. -->
+  <link rel="stylesheet" href="theme/theme.css">
+  <link rel="stylesheet" href="theme/effects.css">
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
   <header>
-    <h1>Page to Markdown</h1>
+    <div class="titlebar">
+      <h1>Page to Markdown</h1>
+      <label class="theme-picker">
+        <span class="sr-only">Theme</span>
+        <select data-theme-select aria-label="Theme"></select>
+      </label>
+    </div>
     <div class="controls">
       <div class="mode" role="radiogroup" aria-label="Extraction scope">
         <label><input type="radio" name="mode" value="article" checked> Main content</label>
@@ -24,6 +35,8 @@
     <button type="button" id="download" disabled>Download .md</button>
     <span id="status" role="status"></span>
   </footer>
+  <!-- Populates + wires the theme selector. EXTERNAL script (CSP-safe for MV3). -->
+  <script src="theme/theme-select.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>
