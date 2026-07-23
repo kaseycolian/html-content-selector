@@ -1,4 +1,4 @@
-# Page to Markdown
+# HTML Content Selector
 
 Chrome extension that extracts the rendered content of the current page — preserving visual hierarchy (headings, links, tables, code blocks, images) — and gives you:
 
@@ -21,7 +21,7 @@ npm run typecheck  # tsc --noEmit
 1. Run `npm run build`.
 2. Open `chrome://extensions`, enable **Developer mode** (top right).
 3. Click **Load unpacked** and select the `dist/` folder.
-4. Pin the "Page to Markdown" icon, open any article, click it, and hit **Copy for Docs**.
+4. Pin the "HTML Content Selector" icon, open any article, click it, and hit **Copy for Docs**.
 
 After editing source files, run `npm run build` again and click the refresh icon on the extension card.
 
