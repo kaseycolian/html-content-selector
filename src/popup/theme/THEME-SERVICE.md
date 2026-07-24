@@ -14,7 +14,8 @@ Rules: keep WCAG AA 2.2 · default theme is Rink Classic · the selector uses th
 
 ## Applied configuration (current decisions on record)
 - Component styling: `colors-only` (popup.css maps the app's original vars to the theme tokens; the
-  extension keeps its own component styling)
+  extension keeps its own component styling). The `fx-grid` class is on `#preview` so with-background
+  themes show the checkerboard backdrop (it auto-hides on "(No Background)" themes via `--fx-grid-opacity: 0`).
 - Fonts: `kept app fonts` (system-ui / Trebuchet-style stack unchanged)
 - Selector: `theme-service selector` — placement: header title bar, top-right (`<select data-theme-select>`)
 - Existing themes: `none` (was a single hardcoded theme before)
@@ -30,3 +31,6 @@ Rules: keep WCAG AA 2.2 · default theme is Rink Classic · the selector uses th
 - `2026-07-23` — Updated to theme-service `v0.2.0`. Re-vendored theme files; the picker now offers 16
   themes including the "(No Background)" variants, and the faithful dark themes use a more pronounced
   grid (`--fx-grid-opacity`). Additive token change → no popup.css edits needed; decisions unchanged.
+- `2026-07-23` — Enabled the retro grid backdrop: added `class="fx-grid"` to `#preview` so the
+  with-background themes actually render the checkerboard (previously nothing carried `.fx-grid`, so it
+  never showed). Auto-hides on "(No Background)" themes. Markup-only; no functional change.
