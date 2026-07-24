@@ -75,7 +75,9 @@
     linear-gradient(transparent calc(100% - 1px), var(--grid-line-h) calc(100% - 1px)),
     linear-gradient(90deg, transparent calc(100% - 1px), var(--grid-line-v) calc(100% - 1px));
   background-size: 32px 32px;
-  opacity: 0.22;
+  /* Per-theme background strength: theme.css sets --fx-grid-opacity (0 = off, ~0.4 = pronounced).
+     Default 0.22 = the subdued baseline for themes that don't override it. */
+  opacity: var(--fx-grid-opacity, 0.22);
   pointer-events: none;
   z-index: -1;
 }
